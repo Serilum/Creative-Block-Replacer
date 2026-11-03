@@ -4,9 +4,11 @@ import com.natamus.collective.check.RegisterMod;
 import com.natamus.collective.check.ShouldLoadCheck;
 import com.natamus.collective.fabric.callbacks.CollectiveBlockEvents;
 import com.natamus.collective.fabric.callbacks.CollectivePlayerEvents;
+import com.serilum.creativeblockreplacer.cmds.CommandCreativeBlockReplacer;
 import com.serilum.creativeblockreplacer.events.ReplaceEvent;
 import com.serilum.creativeblockreplacer.util.Reference;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,6 +34,14 @@ public class ModFabric implements ModInitializer {
 	}
 
 	private void loadEvents() {
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			CommandCreativeBlockReplacer.register(dispatcher);
+		});
+
+		CollectivePlayerEvents.PLAYER_LOGGED_IN.register((Level world, Player player) -> {
+			ReplaceEvent.onPlayerLoggedIn(player);
+		});
+
 		CollectivePlayerEvents.PLAYER_TICK.register((ServerLevel level, ServerPlayer player) -> {
 			ReplaceEvent.onPlayerTick(level, player);
 		});

@@ -1,15 +1,12 @@
 package com.serilum.creativeblockreplacer.events;
 
-import com.natamus.collective.functions.MessageFunctions;
-import net.minecraft.ChatFormatting;
+import com.serilum.creativeblockreplacer.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -17,67 +14,68 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ReplaceEvent {
-	private static final Map<String, Boolean> replacingplayers = new HashMap<String, Boolean>();
-	private static final Map<String, Integer> sneaktotal = new HashMap<String, Integer>();
-	private static final Map<String, Integer> sneakcurrent = new HashMap<String, Integer>();
-	private static final Map<String, BlockPos> lastpos = new HashMap<String, BlockPos>();
+	private static final Map<String, Integer> sneakTotal = new HashMap<>();
+	private static final Map<String, Integer> sneakCurrent = new HashMap<>();
+	private static final Map<String, BlockPos> lastPos = new HashMap<>();
+
+	public static void onPlayerLoggedIn(Player player) {
+		Util.setHasModOnClient(player, false);
+	}
 
 	public static void onPlayerTick(ServerLevel level, ServerPlayer player) {
+		if (!Util.canToggleWithTripleSneak(player)) {
+			return;
+		}
+
 		if (!player.isCreative()) {
 			return;
 		}
-		
-		String playername = player.getName().getString();
-		BlockPos playerpos = player.blockPosition();
-		if (lastpos.containsKey(playername)) {
-			if (sneaktotal.containsKey(playername)) {
-				if (!lastpos.get(playername).equals(playerpos)) {
-					sneaktotal.remove(playername);
-					sneakcurrent.remove(playername);
+
+		String playerName = player.getName().getString();
+		BlockPos playerPos = player.blockPosition();
+		if (lastPos.containsKey(playerName)) {
+			if (sneakTotal.containsKey(playerName)) {
+				if (!lastPos.get(playerName).equals(playerPos)) {
+					sneakTotal.remove(playerName);
+					sneakCurrent.remove(playerName);
 				}
 			}
 		}
-		lastpos.put(playername, playerpos);
-		
+		lastPos.put(playerName, playerPos);
+
 		if (player.isShiftKeyDown()) {
-			if (sneakcurrent.containsKey(playername)) {
+			if (sneakCurrent.containsKey(playerName)) {
 				return;
 			}
-			int totalsneak = 0;
-			if (sneaktotal.containsKey(playername)) {
-				totalsneak = sneaktotal.get(playername);
+			int totalSneak = 0;
+			if (sneakTotal.containsKey(playerName)) {
+				totalSneak = sneakTotal.get(playerName);
 			}
-			sneaktotal.put(playername, totalsneak+1);
-			sneakcurrent.put(playername, totalsneak+1);
+			sneakTotal.put(playerName, totalSneak+1);
+			sneakCurrent.put(playerName, totalSneak+1);
 			return;
 		}
-		
-		if (!sneakcurrent.containsKey(playername)) {
+
+		if (!sneakCurrent.containsKey(playerName)) {
 			return;
 		}
-		
-		int current = sneakcurrent.get(playername);
+
+		int current = sneakCurrent.get(playerName);
 		if (current > 2) {
-			sneaktotal.put(playername, 0);
-			sneakcurrent.remove(playername);
-			
-			if (replacingplayers.containsKey(playername)) {
-				boolean isreplacing = replacingplayers.get(playername);
-				if (isreplacing) {
-					replacingplayers.put(playername, false);
-					MessageFunctions.sendTranslatableMessage(player, "collective.creativeblockreplacer.message.replacingblockmodedisabled", ChatFormatting.YELLOW);
-					return;
-				}
-			}
-			
-			replacingplayers.put(playername, true);
-			MessageFunctions.sendTranslatableMessage(player, "collective.creativeblockreplacer.message.replacingblockmodeenabled", ChatFormatting.YELLOW);
+			sneakTotal.put(playerName, 0);
+			sneakCurrent.remove(playerName);
+
+			Util.toggleReplacingMode(player);
 			return;
 		}
-		sneakcurrent.remove(playername);
+		sneakCurrent.remove(playerName);
 	}
 
 	public static boolean onBlockClick(Level level, Player player, InteractionHand hand, BlockPos pos, BlockHitResult hitVec) {
+		if (level.isClientSide()) {
+			return true;
+		}
+
 		if (!hand.equals(InteractionHand.MAIN_HAND)) {
 			return true;
 		}
@@ -86,22 +84,12 @@ public class ReplaceEvent {
 			return true;
 		}
 
-		String playername = player.getName().getString();
-		if (!replacingplayers.containsKey(playername)) {
-			return true;
-		}
-		
-		boolean isreplacing = replacingplayers.get(playername);
-		if (!isreplacing) {
+		if (!Util.isReplacing(player)) {
 			return true;
 		}
 
-		ItemStack itemStack = player.getItemInHand(hand);
-
-		Block toblock = Block.byItem(itemStack.getItem());
-		BlockState tostate = toblock.defaultBlockState();
-		
-		level.setBlockAndUpdate(pos, tostate);
+		BlockState replacementState = Util.getReplacementState(player, hand, hitVec, level.getBlockState(pos));
+		level.setBlockAndUpdate(pos, replacementState);
 		return false;
 	}
 }
