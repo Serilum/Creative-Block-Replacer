@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "creativeblockreplacer",
-  "version": "2.8",
+  "version": "3.0",
 
   "name": "Creative Block Replacer",
   "description": "Allows easy switching in between placing and replacing blocks in creative mode.",
@@ -16,14 +16,14 @@
   "icon": "icon.png",
 
   "environment": "*",
-  "entrypoints": { "main": [ "com.serilum.creativeblockreplacer.ModFabric" ] },
+  "entrypoints": { "main": [ "com.serilum.creativeblockreplacer.ModFabric" ], "client": [ "com.serilum.creativeblockreplacer.ModFabricClient" ], "modmenu": [ "com.serilum.creativeblockreplacer.fabric.config.IntegrateModMenu" ] },
 
   "depends": {
     "fabricloader": ">=0.18.0",
     "fabric-api": "*",
     "minecraft": ">=26.1",
     "java": ">=25",
-    "collective": ">=8.67"
+    "collective": ">=8.76"
   },
 
   "custom": {
@@ -41,7 +41,6 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
