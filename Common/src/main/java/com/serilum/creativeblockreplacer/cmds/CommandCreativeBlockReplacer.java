@@ -2,7 +2,7 @@ package com.serilum.creativeblockreplacer.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.creativeblockreplacer.util.Reference;
 import com.serilum.creativeblockreplacer.util.Util;
 import net.minecraft.ChatFormatting;

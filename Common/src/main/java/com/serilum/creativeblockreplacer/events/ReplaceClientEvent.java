@@ -1,7 +1,7 @@
 package com.serilum.creativeblockreplacer.events;
 
-import com.natamus.collective.functions.KeyMappingFunctions;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.functions.KeyMappingFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.creativeblockreplacer.data.ConstantsClient;
 import com.serilum.creativeblockreplacer.data.VariablesClient;
 import com.serilum.creativeblockreplacer.networking.packets.ToServerAnnounceModIsInstalledPacket;

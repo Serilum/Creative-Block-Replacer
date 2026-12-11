@@ -1,6 +1,6 @@
 package com.serilum.creativeblockreplacer;
 
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.creativeblockreplacer.events.ReplaceClientEvent;
 import com.serilum.creativeblockreplacer.util.Reference;
 import net.fabricmc.api.ClientModInitializer;

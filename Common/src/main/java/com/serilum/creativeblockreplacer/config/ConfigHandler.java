@@ -1,6 +1,6 @@
 package com.serilum.creativeblockreplacer.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.creativeblockreplacer.util.Reference;
 
 import java.util.Arrays;

@@ -1,6 +1,6 @@
 package com.serilum.creativeblockreplacer.networking;
 
-import com.natamus.collective.implementations.networking.api.Network;
+import com.serilum.collective.implementations.networking.api.Network;
 import com.serilum.creativeblockreplacer.networking.packets.ToServerAnnounceModIsInstalledPacket;
 import com.serilum.creativeblockreplacer.networking.packets.ToServerToggleReplacingModePacket;
 

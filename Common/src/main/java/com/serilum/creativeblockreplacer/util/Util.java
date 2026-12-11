@@ -1,7 +1,7 @@
 package com.serilum.creativeblockreplacer.util;
 
-import com.natamus.collective.functions.BlockFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.BlockFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.creativeblockreplacer.config.ConfigHandler;
 import com.serilum.creativeblockreplacer.data.Variables;
 import net.minecraft.ChatFormatting;

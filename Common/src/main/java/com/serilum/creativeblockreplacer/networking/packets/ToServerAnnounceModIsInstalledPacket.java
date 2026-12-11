@@ -1,7 +1,7 @@
 package com.serilum.creativeblockreplacer.networking.packets;
 
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.creativeblockreplacer.util.Reference;
 import com.serilum.creativeblockreplacer.util.Util;
 import net.minecraft.network.FriendlyByteBuf;
